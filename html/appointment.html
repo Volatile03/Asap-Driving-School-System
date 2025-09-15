@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment | Asap Driving School</title>
+    <meta name="description" content="Book your driving lessons with Asap Driving School in Langata, Nairobi - professional instructors and well-maintained vehicles.">
+    <meta name="keywords" content="driving school appointment, book driving lessons, Nairobi driving school, Langata driving lessons">
+    <link rel="icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #28a745; /* Green */
+            --secondary: #ffffff; /* White */
+            --dark: #343a40;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--dark);
+            color: var(--secondary);
+            padding: 1rem 0;
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            flex-wrap: wrap;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .social-links a {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--secondary);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/secretary.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: var(--secondary);
+            padding: 8rem 5%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        /* Appointment Section */
+        .appointment {
+            padding: 5rem 5%;
+        }
+        
+        .appointment-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .appointment-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .appointment-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .appointment-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .appointment-form h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .appointment-form p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .form-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        form {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+        
+        label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #218838;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Payment Section */
+        .payment-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .payment-section h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .payment-method {
+            background: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-method h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .payment-method i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .payment-details {
+            background: #f1f1f1;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: monospace;
+            margin-top: 1rem;
+        }
+        
+        .payment-details p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h3 {
+            color: var(--dark);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--secondary);
+            padding: 4rem 5% 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-section i {
+            color: var(--primary);
+            width: 1.2rem;
+        }
+        
+        .footer-links {
+            display: grid;
+            gap: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #222;
+            color: var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-header {
+                padding: 6rem 1rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .appointment-container {
+                flex-direction: column;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Langata, Nairobi County, Kenya</span>
+                <span><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 4:00 PM</span>
+                <span><i class="fas fa-phone-alt"></i> +254 791 532 156</span>
+            </div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/kiarie03" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/volatile_3" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/kiarie_03" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/kiarie_03" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://wa.me/254791532156" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="Asap Driving School Logo" class="logo-img">
+            <span class="logo-text">Asap Driving School</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="courses.html">Courses</a>
+            <a href="appointment.html" class="active">Appointment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Book Your Driving Lesson</h1>
+        <p>Schedule your appointment with our professional instructors and well-maintained vehicles</p>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment">
+        <div class="appointment-container">
+            <div class="appointment-image">
+                <img src="img/lesson.jpeg" alt="Driving Lesson in Progress">
+            </div>
+            <div class="appointment-form">
+                <h6 class="form-title">SCHEDULE APPOINTMENT</h6>
+                <h2>Book Your Driving Lesson</h2>
+                <p>Enroll for the course you would like by filling out your information given below and our secretary will confirm your appointment within 24 hours.</p>
+                
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="Your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="Your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Course Type</label>
+                        <select id="course" required>
+                            <option value="">Select a course</option>
+                            <option value="beginner">Beginner Driving Course (KSh 15,000)</option>
+                            <option value="refresher">Refresher Course (KSh 10,000)</option>
+                            <option value="defensive">Defensive Driving (KSh 20,000)</option>
+                            <option value="test">License Test Preparation (KSh 8,000)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required min="<?php echo date('Y-m-d'); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <input type="time" id="time" required min="08:00" max="16:00">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Special Requests</label>
+                        <textarea id="message" placeholder="Any special requests or notes"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Book Appointment</button>
+                </form>
+                
+                <!-- Payment Section -->
+                <div class="payment-section">
+                    <h3>Secure Payment Options</h3>
+                    <p style="text-align: center; color: #666; margin-bottom: 1.5rem;">Choose your preferred payment method</p>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <h4><i class="fas fa-mobile-alt"></i> M-Pesa Payment</h4>
+                            <p>Pay instantly via M-Pesa mobile money</p>
+                            <button class="btn" style="width: 100%;" onclick="showMpesaPayment()">Pay with M-Pesa</button>
+                            
+                            <div class="payment-details" style="display: none;" id="mpesaDetails">
+                                <p><strong>Paybill Number:</strong> 247247</p>
+                                <p><strong>Account Number:</strong> ASAPDRIVING</p>
+                                <p><strong>Amount:</strong> <span id="mpesaAmount"></span></p>
+                                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #666;">Complete payment via M-Pesa menu on your phone</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <h4><i class="fas fa-credit-card"></i> Card Payment</h4>
+                            <p>Pay securely with your debit/credit card</p>
+                            <button class="btn" style="width: 100%;" onclick="showCardPayment()">Pay with Card</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Payment</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div id="modalContent">
+                <!-- Content will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Get In Touch</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Langata, Nairobi County, Kenya</p>
+                <p><i class="fas fa-phone-alt"></i> +254 791 532 156</p>
+                <p><i class="fas fa-envelope"></i> kvolatile1@gmail.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 4:00 PM</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="appointment.html">Book Appointment</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>School Info</h4>
+                <p>3 Certified Instructors</p>
+                <p>2 Well-maintained Vehicles</p>
+                <p>Dedicated Secretary</p>
+                <p>Licensed by NTSA</p>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/kiarie03" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com/volatile_3" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/kiarie_03" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/kiarie_03" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/254791532156" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; <span id="year"></span> Asap Driving School. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Update copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Form submission handling
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your appointment request! Our secretary will contact you within 24 hours to confirm your booking.');
+            this.reset();
+        });
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+        
+        // Payment functions
+        function showMpesaPayment() {
+            const courseSelect = document.getElementById('course');
+            const selectedOption = courseSelect.options[courseSelect.selectedIndex];
+            let amount = '15,000'; // Default amount
+            
+            if (selectedOption.value === 'refresher') {
+                amount = '10,000';
+            } else if (selectedOption.value === 'defensive') {
+                amount = '20,000';
+            } else if (selectedOption.value === 'test') {
+                amount = '8,000';
+            }
+            
+            document.getElementById('mpesaAmount').textContent = amount;
+            document.getElementById('mpesaDetails').style.display = 'block';
+            
+            // Show modal with M-Pesa instructions
+            document.getElementById('modalContent').innerHTML = `
+                <div style="text-align: center;">
+                    <i class="fas fa-mobile-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 1rem;">Pay with M-Pesa</h4>
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <p style="margin-bottom: 0.5rem;"><strong>Follow these steps:</strong></p>
+                        <ol style="text-align: left; padding-left: 1.5rem; margin-bottom: 1rem;">
+                            <li style="margin-bottom: 0.5rem;">Go to M-Pesa on your phone</li>
+                            <li style="margin-bottom: 0.5rem;">Select "Pay Bill"</li>
+                            <li style="margin-bottom: 0.5rem;">Enter Business No: <strong>247247</strong></li>
+                            <li style="margin-bottom: 0.5rem;">Enter Account No: <strong>ASAPDRIVING</strong></li>
+                            <li style="margin-bottom: 0.5rem;">Enter Amount: <strong>KSh ${amount}</strong></li>
+                            <li>Enter your M-Pesa PIN and send</li>
+                        </ol>
+                    </div>
+                    <button class="btn" onclick="closeModal()" style="width: 100%;">I've Completed Payment</button>
+                </div>
+            `;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+        
+        function showCardPayment() {
+            const courseSelect = document.getElementById('course');
+            const selectedOption = courseSelect.options[courseSelect.selectedIndex];
+            let amount = '15,000'; // Default amount
+            let courseName = 'Beginner Driving Course';
+            
+            if (selectedOption.value === 'refresher') {
+                amount = '10,000';
+                courseName = 'Refresher Course';
+            } else if (selectedOption.value === 'defensive') {
+                amount = '20,000';
+                courseName = 'Defensive Driving';
+            } else if (selectedOption.value === 'test') {
+                amount = '8,000';
+                courseName = 'License Test Preparation';
+            }
+            
+            document.getElementById('modalContent').innerHTML = `
+                <div>
+                    <h4 style="margin-bottom: 1rem;">${courseName} - KSh ${amount}</h4>
+                    <form id="cardPaymentForm" style="display: grid; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" placeholder="Full Name" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Pay KSh ${amount}</button>
+                    </form>
+                </div>
+            `;
+            
+            document.getElementById('paymentModal').style.display = 'flex';
+            
+            // Handle card form submission
+            document.getElementById('cardPaymentForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Payment successful! Thank you for your payment.');
+                closeModal();
+            });
+        }
+        
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === document.getElementById('paymentModal')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
